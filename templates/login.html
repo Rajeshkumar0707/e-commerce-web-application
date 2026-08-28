@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>E-Commerce Store</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/register">Register</a>
+            <a href="/cart">Cart</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="product-card">
+
+            <h1>Login</h1>
+
+            <br>
+
+            <form method="POST">
+
+                <label>Email:</label>
+                <input type="email" name="Email" required>
+
+                <br><br>
+
+                <label>Password:</label>
+                <input type="password" name="Password" required>
+
+                <br><br>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <br>
+
+            <p>
+                Don't have an account?
+                <a href="/register">Register</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

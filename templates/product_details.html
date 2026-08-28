@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product["Name"] }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>E-Commerce Store</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+            <a href="/cart">Cart</a>
+            <a href="/my-orders">My Orders</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="product-card">
+
+            <h1>{{ product["Name"] }}</h1>
+
+            <p>{{ product["Description"] }}</p>
+
+            <h2>₹{{ product["Price"] }}</h2>
+
+            <br>
+
+            <a href="/add-to-cart/{{ product['Id'] }}">
+                <button>Add to Cart</button>
+            </a>
+
+            <a href="/products">
+                <button>Back to Products</button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

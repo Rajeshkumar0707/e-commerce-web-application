@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>E-Commerce Store</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+            <a href="/cart">Cart</a>
+            <a href="/my-orders">My Orders</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+
+    <div class="container">
+
+        <h1>Shopping Cart</h1>
+
+        <br>
+
+        {% if products %}
+
+            {% for product in products %}
+
+                <div class="product-card">
+
+                    <h2>{{ product["Name"] }}</h2>
+
+                    <p>{{ product["Description"] }}</p>
+
+                    <h3>₹{{ product["Price"] }}</h3>
+
+                </div>
+
+            {% endfor %}
+
+            <h2>Total: ₹{{ total }}</h2>
+
+            <br>
+
+            <a href="/checkout">
+                <button>Proceed to Checkout</button>
+            </a>
+
+        {% else %}
+
+            <div class="product-card">
+
+                <h2>Your cart is empty.</h2>
+
+                <br>
+
+                <a href="/products">
+                    <button>Shop Now</button>
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

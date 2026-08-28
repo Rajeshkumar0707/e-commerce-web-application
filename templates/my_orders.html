@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>E-Commerce Store</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/cart">Cart</a>
+            <a href="/my-orders">My Orders</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1>My Orders</h1>
+
+        <br>
+
+        {% if orders %}
+
+            {% for order in orders %}
+
+                <div class="product-card">
+
+                    <h2>Order #{{ order["Id"] }}</h2>
+
+                    <p>
+                        <strong>Product:</strong>
+                        {{ order["Product_Name"] }}
+                    </p>
+
+                    <p>
+                        <strong>Price:</strong>
+                        ₹{{ order["Price"] }}
+                    </p>
+
+                    <p>
+                        <strong>Order Date:</strong>
+                        {{ order["Order_Date"] }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="product-card">
+                <h2>No orders yet.</h2>
+
+                <br>
+
+                <a href="/products">
+                    <button>Start Shopping</button>
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
